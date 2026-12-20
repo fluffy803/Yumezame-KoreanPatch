@@ -117,7 +117,7 @@ def patch_font(f, ob, gen):
     from fontTools.ttLib import TTFont
     h = TTFont(FONT); em = h["head"].unitsPerEm; PT, PAD, AT = 48, 6, 2048; asc = h["hhea"].ascent / em * PT; des = h["hhea"].descent / em * PT
     first = f == "sharedassets0.assets"
-    pid, mat, scale, name = (313, 7, .75, "MaruMinyaHangul x0.75") if first else (23372, 57, 1.0, "MaruMinyaHangul")
+    pid, mat, scale, name = (313, 7, .75, "MaruMinyaHangul x0.75") if first else (23370, 57, 1.0, "MaruMinyaHangul")
 
     def font(t):
         t["m_FaceInfo"].update(m_FamilyName="x12y12pxMaruMinyaHangul", m_StyleName="Regular", m_PointSize=PT, m_Scale=scale, m_LineHeight=asc - des, m_AscentLine=asc, m_CapLine=asc, m_MeanLine=asc * .6, m_Baseline=0.0, m_DescentLine=des)
@@ -131,17 +131,17 @@ def patch_font(f, ob, gen):
         for p in (311, 312):
             edit(ob[p], FA, lambda t: t.update(m_FallbackFontAssetTable=[{"m_FileID": 0, "m_PathID": 313}]))
     else:
-        edit(ob[23388], ST, lambda t: t.update(m_fallbackFontAssets=[{"m_FileID": 0, "m_PathID": 23372}], m_UseModernHangulLineBreakingRules=1))
+        edit(ob[23386], ST, lambda t: t.update(m_fallbackFontAssets=[{"m_FileID": 0, "m_PathID": 23370}], m_UseModernHangulLineBreakingRules=1))
 
 
 def patch_photo_list(ob, gen):
-    """찍힌 것 이름 목록(2열 x 3행): 옆 칸에 닿을 만큼 긴 이름만 글자를 줄인다. 촬영 직후 화면(23742)은 오른쪽 칸을 13 옮긴다."""
+    """찍힌 것 이름 목록(2열 x 3행): 옆 칸에 닿을 만큼 긴 이름만 글자를 줄인다. 촬영 직후 화면(23740)은 오른쪽 칸을 13 옮긴다."""
     TM, SN = gen.get_nodes_up("Unity.TextMeshPro", "TMPro.TextMeshProUGUI"), gen.get_nodes_up("Assembly-CSharp", "Serial")
     rect = lambda go: ob[go].read_typetree()["m_Component"][0]["component"]["m_PathID"]
-    for sp in (23742, 23743, 26602, 26603, 26604):
+    for sp in (23740, 23741, 26600, 26601, 26602):
         t = ob[sp].read_typetree(SN); P = [t[f"textmeshpro_{i}"]["m_PathID"] for i in range(1, 7)]
         GO = [ob[q].read_typetree(TM)["m_GameObject"]["m_PathID"] for q in P]; R = [ob[rect(g)].read_typetree() for g in GO]; gap = 24
-        if sp == 23742:
+        if sp == 23740:
             gap = 48
             for i in (3, 4, 5):
                 R[i]["m_AnchoredPosition"]["x"] += 13.0; ob[rect(GO[i])].save_typetree(R[i])
